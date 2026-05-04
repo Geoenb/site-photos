@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "site-photos"
+version = "0.1.0"
+description = "PDF and GeoJSON reports from geotagged site-inspection photos."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Endre" },
+]
+keywords = ["geotechnical", "befaring", "exif", "gps", "geojson", "kartverket", "arcgis"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+dependencies = [
+    "Pillow>=10.0",
+    "pillow-heif>=0.13",
+    "fpdf2>=2.7",
+    "tqdm>=4.65",
+]
+
+[project.scripts]
+images-to-pdf = "site_photos:main_pdf"
+images-to-geojson = "site_photos:main_geojson"
+images-to-report = "site_photos:main_both"
+
+[project.urls]
+Source = "https://github.com/YOUR-USERNAME/site-photos"
+Issues = "https://github.com/YOUR-USERNAME/site-photos/issues"
+
+[tool.setuptools]
+py-modules = ["site_photos"]
